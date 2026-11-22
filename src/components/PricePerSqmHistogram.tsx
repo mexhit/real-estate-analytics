@@ -175,6 +175,44 @@ function BucketTooltip() {
   );
 }
 
+// A bucket with listings is interactive across its full column, so an outlier
+// bucket whose bar is only ~1px tall can still be hovered and clicked.
+function FullColumnBar({
+  hasListings,
+  ...props
+}: BarProps & { hasListings: boolean }) {
+  const { top, height: areaHeight } = useDrawingArea();
+
+  if (!hasListings) {
+    return (
+      <BarElement
+        {...props}
+        style={{ ...props.style, fill: props.color }}
+      />
+    );
+  }
+
+  return (
+    <g>
+      <rect
+        x={props.x}
+        y={props.y}
+        width={props.width}
+        height={props.height}
+        fill={props.color}
+        pointerEvents="none"
+      />
+      <BarElement
+        {...props}
+        y={top}
+        height={areaHeight}
+        color="transparent"
+        style={{ ...props.style, fill: "transparent", cursor: "pointer" }}
+      />
+    </g>
+  );
+}
+
 export function PricePerSqmHistogram({
   histogram: { buckets, start, step },
   avgPricePerSqm,
@@ -190,14 +228,14 @@ export function PricePerSqmHistogram({
       if (props.dataIndex === highlightedBucketIndex) color = HIGHLIGHT_COLOR;
 
       return (
-        <BarElement
+        <FullColumnBar
           {...props}
           color={color}
-          style={{ ...props.style, fill: color, cursor: "pointer" }}
+          hasListings={(buckets[props.dataIndex]?.listings.length ?? 0) > 0}
         />
       );
     },
-    [highlightedBucketIndex, selectedBucketIndex],
+    [buckets, highlightedBucketIndex, selectedBucketIndex],
   );
 
   const handleItemClick = (_: unknown, { dataIndex }: { dataIndex: number }) => {
