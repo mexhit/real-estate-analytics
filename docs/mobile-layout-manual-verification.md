@@ -11,7 +11,7 @@ Check with `document.documentElement.scrollWidth === document.documentElement.cl
 
 ### Navigation
 - [ ] A fixed bottom tab bar shows Dashboard, Properties, Areas, Settings; the current page is highlighted green.
-- [ ] The top bar shows only the logo, "Listings Monitor" and an icon-only Logout button (44px).
+- [ ] The top bar shows only the logo, "Listwise" and an icon-only Logout button (44px).
 - [ ] The text nav links are not visible in the top bar.
 - [ ] The last item on every page is not hidden behind the bottom bar.
 - [ ] On an iPhone with a home indicator, the bar is padded above the indicator (`viewport-fit=cover` + `env(safe-area-inset-bottom)`).

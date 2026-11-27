@@ -9,7 +9,6 @@ import {
   Paper,
   Typography,
 } from "@mui/material";
-import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
 import ApartmentOutlinedIcon from "@mui/icons-material/ApartmentOutlined";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
@@ -68,21 +67,13 @@ export function AppHeader() {
           sx={{ flexGrow: { xs: 1, sm: 0 }, minWidth: 0 }}
         >
           <Box
-            sx={{
-              width: 36,
-              height: 36,
-              flexShrink: 0,
-              borderRadius: 2,
-              bgcolor: ACCENT,
-              color: "#fff",
-              display: "grid",
-              placeItems: "center",
-            }}
-          >
-            <HomeOutlinedIcon fontSize="small" />
-          </Box>
+            component="img"
+            src="/logo-mark.svg"
+            alt=""
+            sx={{ width: 36, height: 36, flexShrink: 0 }}
+          />
           <Typography fontWeight={700} noWrap>
-            Listings Monitor
+            Listwise
           </Typography>
         </Box>
         <Box

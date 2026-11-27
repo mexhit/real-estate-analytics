@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Real Estate Analytics",
-  description: "Real Estate Analytics",
+  title: "Listwise",
+  description: "Real estate listings and price analytics",
 };
 
 export const viewport: Viewport = {

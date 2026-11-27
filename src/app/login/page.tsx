@@ -62,7 +62,7 @@ export default function LoginPage() {
               Sign in
             </Typography>
             <Typography color="text.secondary" mt={0.75}>
-              Access the real estate analytics dashboard.
+              Access your Listwise dashboard.
             </Typography>
           </Box>
 
