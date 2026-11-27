@@ -1,4 +1,4 @@
-import { apiClient, setAuthToken } from "@/api/client";
+import { apiClient, setAuthToken, setAuthUser } from "@/api/client";
 
 class AuthApi {
   login({ email, password }) {
@@ -13,8 +13,15 @@ class AuthApi {
         }
 
         setAuthToken(token);
+        setAuthUser(data?.user);
         return data;
       });
+  }
+
+  acceptInvite({ token, password }) {
+    return apiClient
+      .post("auth/accept-invite", { token, password })
+      .then((response) => response.data);
   }
 
   logout() {

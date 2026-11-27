@@ -13,6 +13,7 @@ import {
 } from "@mui/material";
 import LoginIcon from "@mui/icons-material/Login";
 import { authApi } from "@/api/auth";
+import { extractErrorMessage } from "@/lib/api-error";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -30,7 +31,7 @@ export default function LoginPage() {
       await authApi.login({ email, password });
       router.replace("/");
     } catch (err) {
-      setError((err as Error).message || "Unable to log in.");
+      setError(extractErrorMessage(err, "Unable to log in."));
     } finally {
       setLoading(false);
     }

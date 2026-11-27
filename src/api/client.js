@@ -1,6 +1,7 @@
 import axios from "axios";
 
 export const tokenStorageKey = "authToken";
+export const userStorageKey = "authUser";
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 export const apiClient = axios.create({
@@ -21,6 +22,27 @@ export function setAuthToken(token) {
 
 export function clearAuthToken() {
   localStorage.removeItem(tokenStorageKey);
+  localStorage.removeItem(userStorageKey);
+}
+
+export function getAuthUser() {
+  if (typeof window === "undefined") {
+    return null;
+  }
+
+  try {
+    return JSON.parse(localStorage.getItem(userStorageKey));
+  } catch {
+    return null;
+  }
+}
+
+export function setAuthUser(user) {
+  localStorage.setItem(userStorageKey, JSON.stringify(user ?? null));
+}
+
+export function isAdmin() {
+  return getAuthUser()?.role === "admin";
 }
 
 apiClient.interceptors.request.use((config) => {

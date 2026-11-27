@@ -3,7 +3,7 @@
 import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Box, CircularProgress } from "@mui/material";
-import { getAuthToken } from "@/api/client";
+import { clearAuthToken, getAuthToken, getAuthUser } from "@/api/client";
 
 export function AuthGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -11,6 +11,16 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   const [checked, setChecked] = React.useState(false);
 
   React.useEffect(() => {
+    if (pathname === "/accept-invite") {
+      setChecked(true);
+      return;
+    }
+
+    // A token without a stored user predates roles: sign in again to get one.
+    if (getAuthToken() && !getAuthUser()) {
+      clearAuthToken();
+    }
+
     const hasToken = Boolean(getAuthToken());
 
     if (!hasToken && pathname !== "/login") {

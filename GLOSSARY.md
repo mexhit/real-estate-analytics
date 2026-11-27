@@ -18,7 +18,19 @@ _Avoid_: Neighborhood, zone, district, location
 
 **Operator**:
 The person who uses this frontend to monitor listings and audit the Area roster.
-_Avoid_: User, admin
+_Avoid_: Admin
+
+**User**:
+An account that can sign in. Users are never self-registered: an Admin invites an email, and the invitee sets their own password from the emailed link (`/accept-invite?token=...`). A User is `pending` (invited), `active` or `deactivated`.
+_Avoid_: Account, member
+
+**Role**:
+What a User may do: `admin` or `user`. Only an `admin` sees and uses the Users screen and Settings.
+_Avoid_: Permission, level
+
+**Invitation**:
+The single-use emailed link that lets a pending User set a password. It expires; an Admin can resend or revoke it.
+_Avoid_: Invite link, signup
 
 **Search**:
 A free-text box above the Property Listing table. The Operator types words, and only Property Listings whose title or description contains every word are shown, ignoring case and accents. It is not remembered between visits.

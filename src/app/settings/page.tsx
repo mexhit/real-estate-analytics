@@ -13,23 +13,16 @@ import {
   Select,
   Typography,
 } from "@mui/material";
-import { isAxiosError } from "axios";
 import {
   AI_PROVIDERS,
   settingsApi,
   type AiProviderType,
 } from "@/api/settings";
+import { extractErrorMessage } from "@/lib/api-error";
+import { AdminOnly } from "@/components/AdminOnly";
 import { AppHeader, WARM_BG } from "@/components/AppHeader";
 
-function extractErrorMessage(err: unknown, fallback: string): string {
-  if (isAxiosError(err)) {
-    return err.response?.data?.message ?? err.message ?? fallback;
-  }
-
-  return err instanceof Error ? err.message : fallback;
-}
-
-export default function SettingsPage() {
+function SettingsContent() {
   const [loading, setLoading] = React.useState(true);
   const [loadError, setLoadError] = React.useState<string | null>(null);
   const [aiProvider, setAiProvider] = React.useState<AiProviderType | "">("");
@@ -170,5 +163,13 @@ export default function SettingsPage() {
       </Paper>
       </Box>
     </Box>
+  );
+}
+
+export default function SettingsPage() {
+  return (
+    <AdminOnly>
+      <SettingsContent />
+    </AdminOnly>
   );
 }

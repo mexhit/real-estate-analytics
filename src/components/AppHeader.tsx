@@ -14,6 +14,8 @@ import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
 import ApartmentOutlinedIcon from "@mui/icons-material/ApartmentOutlined";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
+import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
+import { isAdmin } from "@/api/client";
 import { LogoutButton } from "@/app/LogoutButton";
 
 export const WARM_BG = "#f4f2ee";
@@ -24,14 +26,26 @@ const NAV_ITEMS = [
   { label: "Dashboard", href: "/", icon: <DashboardOutlinedIcon /> },
   { label: "Properties", href: "/properties", icon: <ApartmentOutlinedIcon /> },
   { label: "Areas", href: "/areas", icon: <LocationOnOutlinedIcon /> },
-  { label: "Settings", href: "/settings", icon: <SettingsOutlinedIcon /> },
+  {
+    label: "Settings",
+    href: "/settings",
+    icon: <SettingsOutlinedIcon />,
+    adminOnly: true,
+  },
+  {
+    label: "Users",
+    href: "/users",
+    icon: <PeopleOutlineIcon />,
+    adminOnly: true,
+  },
 ];
 
 export function AppHeader() {
   const pathname = usePathname();
+  const navItems = NAV_ITEMS.filter((item) => !item.adminOnly || isAdmin());
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
-  const activeHref = NAV_ITEMS.find((item) => isActive(item.href))?.href;
+  const activeHref = navItems.find((item) => isActive(item.href))?.href;
 
   return (
     <>
@@ -76,7 +90,7 @@ export function AppHeader() {
           aria-label="Primary"
           sx={{ display: { xs: "none", sm: "flex" }, gap: 0.5, flexGrow: 1 }}
         >
-          {NAV_ITEMS.map((item) => (
+          {navItems.map((item) => (
             <Box
               key={item.href}
               component={Link}
@@ -119,7 +133,7 @@ export function AppHeader() {
         }}
       >
         <BottomNavigation showLabels value={activeHref ?? false}>
-          {NAV_ITEMS.map((item) => (
+          {navItems.map((item) => (
             <BottomNavigationAction
               key={item.href}
               component={Link}
