@@ -258,14 +258,18 @@ export default function PropertiesPage() {
     }
     const linkedAreaId = searchParams.get("areaId");
     const linkedUnresolved = searchParams.get("unresolved") === "true";
-    if (linkedAreaId || linkedUnresolved) {
+    const linkedType = searchParams.get("propertyType");
+    const linkedPropertyType = PROPERTY_TYPES.find(
+      (type) => type === linkedType,
+    );
+    if (linkedAreaId || linkedUnresolved || linkedPropertyType) {
       // Arriving from a Dashboard chart click: show exactly that slice, so
       // drop every stored filter except the chart's date range.
       const linkedFrom = searchParams.get("fromDate");
       const linkedTo = searchParams.get("toDate");
       setFromDate(linkedFrom ? dayjs(Number(linkedFrom)) : null);
       setToDate(linkedTo ? dayjs(Number(linkedTo)) : null);
-      setPropertyTypes([]);
+      setPropertyTypes(linkedPropertyType ? [linkedPropertyType] : []);
       setAreaIds(linkedAreaId ? [Number(linkedAreaId)] : []);
       setSources([]);
       setFurnished("any");

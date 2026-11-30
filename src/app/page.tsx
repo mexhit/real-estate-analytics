@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Box, Chip, CircularProgress, Paper, Typography } from "@mui/material";
 import dayjs from "dayjs";
+import NextLink from "next/link";
 import {
   propertiesApi,
   PROPERTY_TYPES,
@@ -277,6 +278,13 @@ export default function DashboardPage() {
               </Typography>
             </Box>
             <Chip
+              component={NextLink}
+              href={`/properties?${new URLSearchParams({
+                propertyType: "APARTMENT_3_1",
+                fromDate: String(dayjs().startOf("day").valueOf()),
+                toDate: String(dayjs().endOf("day").valueOf()),
+              })}`}
+              clickable
               label={
                 loading ? "Loading..." : `${todayApartment31Total} posted today`
               }
