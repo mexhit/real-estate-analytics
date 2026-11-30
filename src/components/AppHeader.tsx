@@ -12,6 +12,7 @@ import {
 import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
 import ApartmentOutlinedIcon from "@mui/icons-material/ApartmentOutlined";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
+import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import PeopleOutlineIcon from "@mui/icons-material/PeopleOutline";
 import { isAdmin } from "@/api/client";
@@ -25,6 +26,7 @@ const NAV_ITEMS = [
   { label: "Dashboard", href: "/", icon: <DashboardOutlinedIcon /> },
   { label: "Properties", href: "/properties", icon: <ApartmentOutlinedIcon /> },
   { label: "Areas", href: "/areas", icon: <LocationOnOutlinedIcon /> },
+  { label: "Alerts", href: "/alerts", icon: <NotificationsNoneIcon /> },
   {
     label: "Settings",
     href: "/settings",
