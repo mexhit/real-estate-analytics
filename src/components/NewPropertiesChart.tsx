@@ -35,7 +35,9 @@ function isMondayDate(date: string | undefined) {
 
 function formatDateLabel(date: string) {
   const weekday = getWeekdayIndex(date);
-  return weekday === null ? date : `${date} ${WEEKDAY_LABELS[weekday]}`;
+  if (weekday === null) return date;
+
+  return `${dayjs(date).format("D MMM YYYY")} ${WEEKDAY_LABELS[weekday]}`;
 }
 
 export function NewPropertiesChart({
