@@ -156,6 +156,7 @@ const controlSx = {
 interface SearchInputProps {
   value: string;
   onChange: (value: string) => void;
+  onSubmit: () => void;
   onClear: () => void;
   searchType: SearchType;
   onSearchTypeChange: (type: SearchType) => void;
@@ -165,6 +166,7 @@ interface SearchInputProps {
 function SearchInput({
   value,
   onChange,
+  onSubmit,
   onClear,
   searchType,
   onSearchTypeChange,
@@ -174,6 +176,12 @@ function SearchInput({
     <TextField
       value={value}
       onChange={(event) => onChange(event.target.value)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter") {
+          onSubmit();
+        }
+      }}
+      onBlur={onSubmit}
       placeholder={SEARCH_PLACEHOLDERS[searchType]}
       size="small"
       sx={sx}
@@ -208,6 +216,7 @@ function SearchInput({
               <IconButton
                 aria-label="Clear search"
                 size="small"
+                onMouseDown={(event) => event.preventDefault()}
                 onClick={onClear}
                 edge="end"
                 sx={{
@@ -327,6 +336,7 @@ interface PropertiesFilterBarProps {
   searchType: SearchType;
   onSearchTypeChange: (type: SearchType) => void;
   onSearchChange: (value: string) => void;
+  onSearchSubmit: () => void;
   onSearchClear: () => void;
   areas: Area[];
   sourceOptions: PropertySourceOption[];
@@ -485,6 +495,7 @@ export function PropertiesFilterBar({
   searchType,
   onSearchTypeChange,
   onSearchChange,
+  onSearchSubmit,
   onSearchClear,
   areas,
   sourceOptions,
@@ -655,6 +666,7 @@ export function PropertiesFilterBar({
         <SearchInput
           value={search}
           onChange={onSearchChange}
+          onSubmit={onSearchSubmit}
           onClear={onSearchClear}
           searchType={searchType}
           onSearchTypeChange={onSearchTypeChange}
@@ -692,6 +704,7 @@ export function PropertiesFilterBar({
         <SearchInput
           value={search}
           onChange={onSearchChange}
+          onSubmit={onSearchSubmit}
           onClear={onSearchClear}
           searchType={searchType}
           onSearchTypeChange={onSearchTypeChange}

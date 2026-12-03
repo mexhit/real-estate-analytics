@@ -35,7 +35,6 @@ const PROPERTY_TYPES_STORAGE_KEY = "propertyTypes";
 const AREA_IDS_STORAGE_KEY = "areaIds";
 const SOURCES_STORAGE_KEY = "sources";
 const FURNISHED_STORAGE_KEY = "furnished";
-const SEARCH_DEBOUNCE_MS = 400;
 
 export default function PropertiesPage() {
   const router = useRouter();
@@ -82,21 +81,17 @@ export default function PropertiesPage() {
     [router],
   );
 
-  React.useEffect(() => {
+  const handleSearchSubmit = () => {
     const trimmed = searchText.trim();
 
     if (trimmed === search) {
       return;
     }
 
-    const timer = setTimeout(() => {
-      setSearch(trimmed);
-      setPage(0);
-      updateUrl(0);
-    }, SEARCH_DEBOUNCE_MS);
-
-    return () => clearTimeout(timer);
-  }, [searchText, search, updateUrl]);
+    setSearch(trimmed);
+    setPage(0);
+    updateUrl(0);
+  };
 
   const handleBookmark = async (propertyId: number) => {
     const current = products.find((p) => p.id === propertyId);
@@ -507,6 +502,7 @@ export default function PropertiesPage() {
           searchType={searchType}
           onSearchTypeChange={handleSearchTypeChange}
           onSearchChange={setSearchText}
+          onSearchSubmit={handleSearchSubmit}
           onSearchClear={handleSearchClear}
           areas={areas}
           sourceOptions={sourceOptions}
